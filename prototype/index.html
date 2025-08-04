@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>智慧教师发展平台</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-background">
+            <div class="floating-icons">
+                <i class="fas fa-graduation-cap"></i>
+                <i class="fas fa-book"></i>
+                <i class="fas fa-users"></i>
+                <i class="fas fa-certificate"></i>
+                <i class="fas fa-lightbulb"></i>
+                <i class="fas fa-chalkboard-teacher"></i>
+            </div>
+        </div>
+        
+        <div class="login-card">
+            <div class="login-header">
+                <div class="logo">
+                    <i class="fas fa-graduation-cap"></i>
+                    <h1>智慧教师发展平台</h1>
+                </div>
+                <p class="subtitle">Professional Development for Educators</p>
+            </div>
+
+            <div class="login-form">
+                <div class="input-group">
+                    <i class="fas fa-user"></i>
+                    <input type="text" id="username" placeholder="请输入用户名" required>
+                </div>
+                
+                <div class="input-group">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" id="password" placeholder="请输入密码" required>
+                </div>
+                
+                <div class="role-selection">
+                    <label class="role-option">
+                        <input type="radio" name="role" value="teacher" checked>
+                        <span class="role-card">
+                            <i class="fas fa-chalkboard-teacher"></i>
+                            <span>教师端</span>
+                        </span>
+                    </label>
+                    
+                    <label class="role-option">
+                        <input type="radio" name="role" value="admin">
+                        <span class="role-card">
+                            <i class="fas fa-cog"></i>
+                            <span>管理员</span>
+                        </span>
+                    </label>
+                </div>
+                
+                <button class="login-btn" onclick="handleLogin()">
+                    <i class="fas fa-sign-in-alt"></i>
+                    登录
+                </button>
+                
+                <div class="login-options">
+                    <a href="#" class="forgot-password">忘记密码？</a>
+                    <a href="#" class="register-link">新用户注册</a>
+                </div>
+            </div>
+            
+            <div class="demo-accounts">
+                <h4>演示账号</h4>
+                <div class="demo-item" onclick="fillDemo('teacher')">
+                    <i class="fas fa-user-tie"></i>
+                    <div>
+                        <strong>教师账号</strong>
+                        <small>teacher / 123456</small>
+                    </div>
+                </div>
+                <div class="demo-item" onclick="fillDemo('admin')">
+                    <i class="fas fa-user-shield"></i>
+                    <div>
+                        <strong>管理员账号</strong>
+                        <small>admin / 123456</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="features-showcase">
+            <div class="feature-item">
+                <i class="fas fa-calendar-alt"></i>
+                <h3>活动管理</h3>
+                <p>便捷的活动报名与管理</p>
+            </div>
+            <div class="feature-item">
+                <i class="fas fa-chart-line"></i>
+                <h3>学分统计</h3>
+                <p>实时统计培训学分</p>
+            </div>
+            <div class="feature-item">
+                <i class="fas fa-file-alt"></i>
+                <h3>成果展示</h3>
+                <p>论文成果一站式管理</p>
+            </div>
+            <div class="feature-item">
+                <i class="fas fa-video"></i>
+                <h3>在线学习</h3>
+                <p>丰富的视频课程资源</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

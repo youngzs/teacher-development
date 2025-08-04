@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>管理员端 - 智慧教师发展平台</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="main-container">
+        <!-- 侧边栏 -->
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <h2>管理员控制台</h2>
+                <p>Admin Dashboard</p>
+            </div>
+            
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="#" class="nav-link active" onclick="showPage('dashboard')">
+                        <i class="fas fa-tachometer-alt"></i>
+                        <span>数据概览</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" onclick="showPage('activity-management')">
+                        <i class="fas fa-calendar-plus"></i>
+                        <span>活动管理</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" onclick="showPage('registration-management')">
+                        <i class="fas fa-users"></i>
+                        <span>报名管理</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" onclick="showPage('scoring-management')">
+                        <i class="fas fa-star"></i>
+                        <span>评分管理</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" onclick="showPage('teacher-management')">
+                        <i class="fas fa-user-graduate"></i>
+                        <span>教师管理</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" onclick="showPage('resource-management')">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <span>资源管理</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" onclick="showPage('statistics')">
+                        <i class="fas fa-chart-bar"></i>
+                        <span>统计报表</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <!-- 主内容区 -->
+        <main class="main-content">
+            <!-- 页面头部 -->
+            <div class="page-header">
+                <h1 class="page-title" id="pageTitle">数据概览</h1>
+                <div class="user-info">
+                    <div class="user-avatar" id="userAvatar">A</div>
+                    <div>
+                        <div id="userName">李管理员</div>
+                        <small id="userDepartment">教务处</small>
+                    </div>
+                    <button class="logout-btn" onclick="logout()">
+                        <i class="fas fa-sign-out-alt"></i>
+                        退出
+                    </button>
+                </div>
+            </div>
+
+            <!-- 数据概览页面 -->
+            <div id="dashboard" class="page-content active">
+                <!-- 统计卡片 -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-calendar-alt"></i>
+                        </div>
+                        <div class="stat-number" id="totalActivities">6</div>
+                        <div class="stat-label">总活动数</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-user-graduate"></i>
+                        </div>
+                        <div class="stat-number" id="totalTeachers">45</div>
+                        <div class="stat-label">教师总数</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-number" id="totalRegistrations">128</div>
+                        <div class="stat-label">总报名数</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-certificate"></i>
+                        </div>
+                        <div class="stat-number" id="totalCreditsIssued">456</div>
+                        <div class="stat-label">已发放学分</div>
+                    </div>
+                </div>
+
+                <!-- 最新活动 -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">
+                            <i class="fas fa-calendar-check"></i>
+                            最新活动
+                        </h3>
+                        <button class="btn btn-primary" onclick="showModal('addActivityModal')">
+                            <i class="fas fa-plus"></i>
+                            新增活动
+                        </button>
+                    </div>
+                    <div id="recentActivities">
+                        <!-- 动态加载 -->
+                    </div>
+                </div>
+
+                <!-- 报名统计 -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">
+                            <i class="fas fa-chart-line"></i>
+                            报名统计
+                        </h3>
+                    </div>
+                    <div id="registrationChart" style="height: 300px; display: flex; align-items: center; justify-content: center; color: #666;">
+                        报名统计图表（实际项目中可使用 Chart.js 等图表库）
+                    </div>
+                </div>
+            </div>
+
+            <!-- 活动管理页面 -->
+            <div id="activity-management" class="page-content">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">
+                            <i class="fas fa-calendar-plus"></i>
+                            活动管理
+                        </h3>
+                        <div>
+                            <button class="btn btn-primary" onclick="showModal('addActivityModal')">
+                                <i class="fas fa-plus"></i>
+                                新增活动
+                            </button>
+                            <button class="btn btn-success" onclick="generateQRCodes()">
+                                <i class="fas fa-qrcode"></i>
+                                生成二维码
+                            </button>
+                        </div>
+                    </div>
+                    <div class="table-container">
+                        <table class="table" id="activitiesManagementTable">
+                            <thead>
+                                <tr>
+                                    <th>活动名称</th>
+                                    <th>时间地点</th>
+                                    <th>主讲人</th>
+                                    <th>报名情况</th>
+                                    <th>状态</th>
+                                    <th>操作</th>
+                                </tr>
+                            </thead>
+                            <tbody id="activitiesManagementTableBody">
+                                <!-- 动态加载 -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 报名管理页面 -->
+            <div id="registration-management" class="page-content">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">
+                            <i class="fas fa-users"></i>
+                            报名管理
+                        </h3>
+                        <div>
+                            <select class="form-select" id="activityFilter" onchange="filterRegistrations()" style="width: 200px; margin-right: 10px;">
+                                <option value="">选择活动...</option>
+                            </select>
+                            <button class="btn btn-success" onclick="exportRegistrations()">
+                                <i class="fas fa-download"></i>
+                                导出报名
+                            </button>
+                        </div>
+                    </div>
+                    <div class="table-container">
+                        <table class="table" id="registrationsTable">
+                            <thead>
+                                <tr>
+                                    <th>活动名称</th>
+                                    <th>教师姓名</th>
+                                    <th>部门</th>
+                                    <th>职称</th>
+                                    <th>报名时间</th>
+                                    <th>参与状态</th>
+                                    <th>操作</th>
+                                </tr>
+                            </thead>
+                            <tbody id="registrationsTableBody">
+                                <!-- 动态加载 -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 教师管理页面 -->
+            <div id="teacher-management" class="page-content">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">
+                            <i class="fas fa-user-graduate"></i>
+                            教师管理
+                        </h3>
+                        <div>
+                            <input type="text" placeholder="搜索教师..." class="form-input" style="width: 250px;"
+                                   onkeyup="filterTable('teachersTable', this.value)">
+                        </div>
+                    </div>
+                    <div class="table-container">
+                        <table class="table" id="teachersTable">
+                            <thead>
+                                <tr>
+                                    <th>姓名</th>
+                                    <th>部门</th>
+                                    <th>职称</th>
+                                    <th>总学分</th>
+                                    <th>参与活动</th>
+                                    <th>发表成果</th>
+                                    <th>操作</th>
+                                </tr>
+                            </thead>
+                            <tbody id="teachersTableBody">
+                                <!-- 动态加载 -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 资源管理页面 -->
+            <div id="resource-management" class="page-content">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            资源管理
+                        </h3>
+                        <button class="btn btn-primary" onclick="openModal('uploadResourceModal')">
+                            <i class="fas fa-upload"></i>
+                            上传资源
+                        </button>
+                    </div>
+                    <div id="resourceManagementContent">
+                        <!-- 动态加载 -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- 统计报表页面 -->
+            <div id="statistics" class="page-content">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-percentage"></i>
+                        </div>
+                        <div class="stat-number" id="attendanceRate">85%</div>
+                        <div class="stat-label">平均出席率</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <div class="stat-number" id="avgRating">4.6</div>
+                        <div class="stat-label">平均评分</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-comments"></i>
+                        </div>
+                        <div class="stat-number" id="feedbackCount">128</div>
+                        <div class="stat-label">反馈数量</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-trophy"></i>
+                        </div>
+                        <div class="stat-number" id="topTeacher">5</div>
+                        <div class="stat-label">优秀教师</div>
+                    </div>
+                </div>
+
+                <!-- 图表区域 -->
+                <div class="charts-grid">
+                    <div class="chart-card">
+                        <div class="card-header">
+                            <h3>活动参与趋势</h3>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="participationChart"></canvas>
+                        </div>
+                    </div>
+                    
+                    <div class="chart-card">
+                        <div class="card-header">
+                            <h3>学分分布统计</h3>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="creditsChart"></canvas>
+                        </div>
+                    </div>
+                    
+                    <div class="chart-card">
+                        <div class="card-header">
+                            <h3>评分分布</h3>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="scoreChart"></canvas>
+                        </div>
+                    </div>
+                    
+                    <div class="chart-card">
+                        <div class="card-header">
+                            <h3>部门参与情况</h3>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="departmentChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- 新增活动模态框 -->
+    <div id="addActivityModal" class="modal">
+        <div class="modal-content" style="max-width: 800px;">
+            <div class="modal-header">
+                <h3 class="modal-title">新增教师发展活动</h3>
+                <span class="close" onclick="closeModal('addActivityModal')">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="addActivityForm" style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                    <div class="form-group">
+                        <label class="form-label">活动标题 *</label>
+                        <input type="text" class="form-input" id="activityTitle" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">主讲人 *</label>
+                        <input type="text" class="form-input" id="activityInstructor" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">开始时间 *</label>
+                        <input type="datetime-local" class="form-input" id="activityStartTime" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">结束时间 *</label>
+                        <input type="datetime-local" class="form-input" id="activityEndTime" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">活动地点 *</label>
+                        <input type="text" class="form-input" id="activityLocation" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">最大参与人数 *</label>
+                        <input type="number" class="form-input" id="activityMaxParticipants" min="1" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">学分 *</label>
+                        <input type="number" class="form-input" id="activityCredits" min="0" step="0.5" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">报名截止时间 *</label>
+                        <input type="datetime-local" class="form-input" id="activityDeadline" required>
+                    </div>
+                    <div class="form-group" style="grid-column: 1 / -1;">
+                        <label class="form-label">活动描述 *</label>
+                        <textarea class="form-textarea" id="activityDescription" rows="4" required></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" onclick="closeModal('addActivityModal')">取消</button>
+                <button class="btn btn-primary" onclick="addActivity()">创建活动</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 上传资源模态框 -->
+    <div id="uploadResourceModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">上传资源</h3>
+                <span class="close" onclick="closeModal('uploadResourceModal')">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label class="form-label">关联活动</label>
+                    <select class="form-select" id="resourceActivity">
+                        <option value="">选择活动...</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">资源类型</label>
+                    <select class="form-select" id="resourceType">
+                        <option value="material">课程资料</option>
+                        <option value="video">视频录制</option>
+                        <option value="presentation">演示文稿</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">资源名称</label>
+                    <input type="text" class="form-input" id="resourceName" placeholder="请输入资源名称">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">上传文件</label>
+                    <div class="file-upload" onclick="document.getElementById('resourceFile').click()">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <div>点击上传或拖拽文件到此处</div>
+                        <div><small>支持 PDF, DOC, DOCX, PPT, PPTX, MP4, AVI 格式</small></div>
+                        <input type="file" id="resourceFile" accept=".pdf,.doc,.docx,.ppt,.pptx,.mp4,.avi" onchange="handleResourceFile(this)">
+                    </div>
+                    <div id="resourceFileInfo" class="mt-2"></div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" onclick="closeModal('uploadResourceModal')">取消</button>
+                <button class="btn btn-primary" onclick="uploadResource()">上传</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 二维码展示模态框 -->
+    <div id="qrCodeModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">活动报名二维码</h3>
+                <span class="close" onclick="closeModal('qrCodeModal')">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div id="qrCodeContent" class="qr-code">
+                    <!-- 动态生成二维码 -->
+                </div>
+                <div style="text-align: center; margin-top: 15px;">
+                    <p style="color: #666;">扫码或点击链接报名参加活动</p>
+                    <a id="qrCodeLink" href="#" target="_blank" style="color: #667eea; word-break: break-all;"></a>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" onclick="closeModal('qrCodeModal')">关闭</button>
+                <button class="btn btn-primary" onclick="downloadQRCode()">下载二维码</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 视频播放模态框 -->
+    <div id="videoModal" class="modal">
+        <div class="modal-content" style="max-width: 800px;">
+            <div class="modal-header">
+                <h3 class="modal-title" id="videoModalTitle">视频播放</h3>
+                <span class="close" onclick="closeModal('videoModal')">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="video-container">
+                    <video id="videoPlayer" controls style="width: 100%; max-height: 400px;">
+                        <source id="videoSource" src="" type="video/mp4">
+                        您的浏览器不支持视频播放。
+                    </video>
+                </div>
+                <div class="video-info" style="margin-top: 15px;">
+                    <h4 id="videoTitle"></h4>
+                    <p id="videoDescription" style="color: #666;"></p>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" onclick="closeModal('videoModal')">关闭</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 评分管理页面 -->
+    <div id="scoring-management" class="page-content">
+        <div class="page-header-actions">
+            <div class="search-box">
+                <input type="text" id="scoringSearch" placeholder="搜索教师姓名或活动名称..." onkeyup="filterScoringItems()">
+                <i class="fas fa-search"></i>
+            </div>
+            <div class="filter-group">
+                <select id="scoringStatusFilter" onchange="filterScoringItems()">
+                    <option value="">全部状态</option>
+                    <option value="pending">待评分</option>
+                    <option value="scored">已评分</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="content-card">
+            <div class="card-header">
+                <h3>培训感想评分管理</h3>
+                <p>对教师提交的培训感想进行评分，评分将自动计算学分</p>
+            </div>
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>教师姓名</th>
+                            <th>活动名称</th>
+                            <th>提交时间</th>
+                            <th>状态</th>
+                            <th>评分</th>
+                            <th>操作</th>
+                        </tr>
+                    </thead>
+                    <tbody id="scoringTableBody">
+                        <!-- 动态生成评分列表 -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- 评分模态框 -->
+    <div id="scoringModal" class="modal">
+        <div class="modal-content" style="max-width: 600px;">
+            <div class="modal-header">
+                <h3 class="modal-title">评分详情</h3>
+                <span class="close" onclick="closeModal('scoringModal')">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="scoring-info">
+                    <div class="info-row">
+                        <label>教师姓名：</label>
+                        <span id="scoringTeacherName"></span>
+                    </div>
+                    <div class="info-row">
+                        <label>活动名称：</label>
+                        <span id="scoringActivityName"></span>
+                    </div>
+                    <div class="info-row">
+                        <label>提交时间：</label>
+                        <span id="scoringSubmitTime"></span>
+                    </div>
+                </div>
+                
+                <div class="scoring-content">
+                    <h4>培训感想内容：</h4>
+                    <div id="scoringFeedback" class="feedback-content"></div>
+                </div>
+
+                <div class="scoring-form">
+                    <h4>评分标准：</h4>
+                    <div id="scoringCriteria" class="criteria-list">
+                        <!-- 动态生成评分标准 -->
+                    </div>
+                    
+                    <div class="total-score">
+                        <label>总分：</label>
+                        <span id="totalScore">0</span> / 100
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">评语：</label>
+                        <textarea class="form-textarea" id="scoringFeedbackText" rows="3" placeholder="请输入评语..."></textarea>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" onclick="closeModal('scoringModal')">取消</button>
+                <button class="btn btn-primary" onclick="submitScore()">提交评分</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+    <script src="admin.js"></script>
+</body>
+</html>
